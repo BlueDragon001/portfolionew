@@ -1,0 +1,117 @@
+.cube_container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  perspective: 2000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cube {
+  --face-color: rgb(39, 38, 42);
+  --face-gradient: linear-gradient(
+    145deg,
+    rgba(49, 48, 52, 0.95),
+    rgba(29, 28, 32, 0.95)
+  );
+  transform-style: preserve-3d;
+  position: relative;
+  width: var(--cube-width);
+  height: var(--cube-height);
+  transform: 
+    rotateX(var(--rotate-x)) 
+    rotateY(var(--rotate-y)) 
+    rotateZ(var(--rotate-z));
+}
+
+.face {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px);
+  border: 2px solid rgba(111, 93, 186, 0.2);
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.2),
+    0 0 15px rgba(111, 93, 186, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  background: var(--face-gradient);
+}
+
+.front { 
+  transform: translateZ(calc(var(--cube-depth) / 2)); 
+  opacity: 0;
+  background: var(--face-gradient);
+  box-shadow: 
+    inset 0 0 50px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(111, 93, 186, 0.3);
+}
+
+.back { 
+  transform: translateZ(calc(var(--cube-depth) /-2)) ; 
+  background: var(--face-gradient);
+  filter: brightness(0.8);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.right { 
+  transform: translateX(calc(var(--cube-width) / 2)) translateZ(calc(var(--cube-depth) /-4)) rotateY(-90deg); 
+  background: var(--face-gradient);
+  filter: brightness(0.9);
+ 
+}
+
+.left { 
+  transform: translateX(calc(var(--cube-width) / -2)) translateZ(calc(var(--cube-depth) /-4)) rotateY(90deg); 
+  background: var(--face-gradient);
+  filter: brightness(0.7);
+}
+
+.top { 
+  transform: translateY(calc(var(--cube-height) / -2)) rotateX(90deg); 
+  background: var(--face-gradient);
+  filter: brightness(1.1);
+}
+
+.bottom { 
+  transform: translateY(calc(var(--cube-height) / 2)) rotateX(-90deg); 
+  background: var(--face-gradient);
+  filter: brightness(0.6);
+}
+
+.section {
+  flex: 1;
+  background: linear-gradient(
+    145deg,
+    rgba(59, 58, 62, 0.95),
+    rgba(39, 38, 42, 0.95)
+  );
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid rgba(111, 93, 186, 0.3);
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.2),
+    0 0 10px rgba(111, 93, 186, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.section:hover {
+  transform: translateZ(10px);
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(111, 93, 186, 0.4);
+}

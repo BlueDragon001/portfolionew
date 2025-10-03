@@ -1,0 +1,200 @@
+.scene {
+    perspective: 1000px;
+    width: 400px;
+    height: 100px;
+    margin: 5px;
+    isolation: isolate;
+    transform-box: border-box;
+}
+
+.cuboid {
+    width: 400px;
+    height: 100px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(10deg) ;
+}
+
+.face {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #e2e8f0;
+    background: linear-gradient(145deg, #1a202c, #2d3748);
+   /* border: 2px linear-gradient(145deg, #1a202c, #2d3748);*/
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.front,
+.back {
+    width: 400px;
+    height: 100px;
+}
+
+.top,
+.bottom {
+    width: 400px;
+    height: 50px;
+    transform-origin: center center;
+}
+
+.left,
+.right {
+    width: 50px;
+    height: 100px;
+    left: 175px;
+}
+
+.front {
+    transform: translateZ(25px);
+    background: transparent;
+    border: 5px solid #2d3748;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(0, 0, 0, 0.3);
+    flex-direction: column;
+    gap: 10px;
+}
+
+.back {
+    transform: translateZ(-25px);
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(25px);
+}
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(75px);
+}
+
+.left {
+    transform: rotateY(-90deg) translateZ(200px);
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(200px);
+    /* background: linear-gradient(145deg, #3182ce, #2b6cb0);
+    border: 20px solid #2d3748;
+    border-radius: 40px; */
+}
+
+.coverFace {
+  transform: translateZ(50px);
+  background: linear-gradient(145deg, #2d3748, #1a202c);
+  border: none;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 20px;
+  z-index: 10;
+}
+
+.slideOut {
+  transform: translateZ(50px) translateX(100%);
+}
+
+/* Remove the generic hollow effect */
+.face::after {
+    display: none;
+}
+
+/* Add specific styles for text visibility */
+.front,
+.right {
+    font-weight: bold;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.3),
+        2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.progressWrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 80%;
+   
+}
+
+.progressContainer {
+    flex: 1;
+    height: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.5),
+        0 1px 2px rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+    perspective: 100px;
+    transform-style: preserve-3d;
+}
+
+.progressBar {
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        #63b3ed 0%,
+        #4299e1 50%,
+        #3182ce 100%
+    );
+    transition: width 1s ease-out;
+    box-shadow: 
+        0 0 10px #4299e1,
+        0 0 20px rgba(66, 153, 225, 0.5),
+        inset 0 2px 5px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+    transform: translateZ(2px);
+    position: relative;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px #4299e1, 0 0 20px rgba(66, 153, 225, 0.5); }
+    50% { box-shadow: 0 0 15px #4299e1, 0 0 30px rgba(66, 153, 225, 0.7); }
+}
+
+.progressBar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+.percentageText {
+    font-size: 1rem;
+    min-width: 45px;
+    color: #63b3ed;
+    text-shadow: 0 0 10px rgba(99, 179, 237, 0.5);
+}
+
+.hollowCover {
+    position: absolute;
+    width: calc(100% );
+    height: calc(100%);
+    background: rgba(87, 86, 86, 1);
+    transform: translateZ(26px);
+    transition: all 0.3s ease-out;
+    border-radius: 0px;
+    z-index: 15;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.4),
+        0 0 30px rgba(255, 255, 255, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.hollowCover.slideOut {
+    transform: translateZ(26px) translateX(110%);
+    opacity: 0;
+    visibility: hidden;
+}
