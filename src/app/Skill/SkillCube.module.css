@@ -1,200 +1,172 @@
+/* ─── Scene (perspective container) ──────────────────────────────────────── */
+/* Width & height are set inline by the component — no px values here */
 .scene {
-    perspective: 1000px;
-    width: 400px;
-    height: 100px;
-    margin: 5px;
-    isolation: isolate;
-    transform-box: border-box;
+  perspective: 1000px;
+  margin: 0 auto;
+  isolation: isolate;
 }
 
+/* ─── Cuboid ──────────────────────────────────────────────────────────────── */
 .cuboid {
-    width: 400px;
-    height: 100px;
-    position: relative;
-    transform-style: preserve-3d;
-    transform: rotateY(10deg) ;
+  position: relative;
+  transform-style: preserve-3d;
+  /* Resting tilt: slight X rotation so the top face is visible */
+  transform: rotateX(-12deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hover: level out to face the viewer straight-on */
+.cuboid:hover {
+  transform: rotateX(0deg);
+}
+
+/* ─── Entry animation ─────────────────────────────────────────────────────── */
+/* Before reveal: invisible + pushed back */
+/* After reveal: fade-slide in */
+.cuboid {
+  opacity: 0;
+  transform: rotateX(-12deg) translateY(16px);
+}
+
+.cuboid.revealed {
+  opacity: 1;
+  transform: rotateX(-12deg) translateY(0);
+}
+
+.cuboid.revealed:hover {
+  transform: rotateX(0deg) translateY(0);
+}
+
+/* ─── Face base ───────────────────────────────────────────────────────────── */
+/* All positioning/sizing is applied inline by the component */
 .face {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    color: #e2e8f0;
-    background: linear-gradient(145deg, #1a202c, #2d3748);
-   /* border: 2px linear-gradient(145deg, #1a202c, #2d3748);*/
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
 }
 
-.front,
+/* ─── Front ───────────────────────────────────────────────────────────────── */
+.front {
+  background: rgba(10, 12, 18, 0.92);
+  border: 1px solid rgba(0, 255, 136, 0.25);
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 5%;
+  box-sizing: border-box;
+  /* inner glow */
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 255, 136, 0.08);
+}
+
+/* ─── Back ────────────────────────────────────────────────────────────────── */
 .back {
-    width: 400px;
-    height: 100px;
+  background: linear-gradient(135deg, #0d0f17, #111520);
+  border-radius: 6px;
 }
 
-.top,
+/* ─── Top ─────────────────────────────────────────────────────────────────── */
+.top {
+  transform-origin: top center;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 255, 136, 0.12),
+    rgba(0, 255, 136, 0.04)
+  );
+  border-top: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+/* ─── Bottom ──────────────────────────────────────────────────────────────── */
 .bottom {
-    width: 400px;
-    height: 50px;
-    transform-origin: center center;
+  transform-origin: bottom center;
+  background: rgba(0, 0, 0, 0.4);
 }
 
+/* ─── Left / Right ────────────────────────────────────────────────────────── */
 .left,
 .right {
-    width: 50px;
-    height: 100px;
-    left: 175px;
+  background: linear-gradient(to bottom, #0e1018, #090b10);
+  border-left: 1px solid rgba(0, 255, 136, 0.06);
 }
 
-.front {
-    transform: translateZ(25px);
-    background: transparent;
-    border: 5px solid #2d3748;
-    border-radius: 5px;
-    box-shadow:
-        inset 0 0 30px rgba(0, 0, 0, 0.5),
-        0 0 20px rgba(0, 0, 0, 0.3);
-    flex-direction: column;
-    gap: 10px;
+/* ─── Skill name ──────────────────────────────────────────────────────────── */
+.skillName {
+  font-size: clamp(0.75rem, 2.5cqw, 1.1rem);
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-.back {
-    transform: translateZ(-25px);
-}
-
-.top {
-    transform: rotateX(90deg) translateZ(25px);
-}
-
-.bottom {
-    transform: rotateX(-90deg) translateZ(75px);
-}
-
-.left {
-    transform: rotateY(-90deg) translateZ(200px);
-}
-
-.right {
-    transform: rotateY(90deg) translateZ(200px);
-    /* background: linear-gradient(145deg, #3182ce, #2b6cb0);
-    border: 20px solid #2d3748;
-    border-radius: 40px; */
-}
-
-.coverFace {
-  transform: translateZ(50px);
-  background: linear-gradient(145deg, #2d3748, #1a202c);
-  border: none;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 20px;
-  z-index: 10;
-}
-
-.slideOut {
-  transform: translateZ(50px) translateX(100%);
-}
-
-/* Remove the generic hollow effect */
-.face::after {
-    display: none;
-}
-
-/* Add specific styles for text visibility */
-.front,
-.right {
-    font-weight: bold;
-    text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.3),
-        2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
+/* ─── Progress ────────────────────────────────────────────────────────────── */
 .progressWrapper {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 80%;
-   
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 90%;
 }
 
 .progressContainer {
-    flex: 1;
-    height: 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    overflow: hidden;
-    box-shadow: 
-        inset 0 2px 4px rgba(0, 0, 0, 0.5),
-        0 1px 2px rgba(255, 255, 255, 0.1);
-    margin-bottom: 10px;
-    perspective: 100px;
-    transform-style: preserve-3d;
+  flex: 1;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .progressBar {
-    height: 100%;
-    background: linear-gradient(
-        to bottom,
-        #63b3ed 0%,
-        #4299e1 50%,
-        #3182ce 100%
-    );
-    transition: width 1s ease-out;
-    box-shadow: 
-        0 0 10px #4299e1,
-        0 0 20px rgba(66, 153, 225, 0.5),
-        inset 0 2px 5px rgba(255, 255, 255, 0.5),
-        inset 0 -2px 5px rgba(0, 0, 0, 0.3);
-    transform: translateZ(2px);
-    position: relative;
-    animation: glow 2s ease-in-out infinite;
+  height: 100%;
+  background: linear-gradient(90deg, #00c97a, #00ff88);
+  border-radius: 3px;
+  transition: width 1s ease-out;
+  box-shadow:
+    0 0 8px rgba(0, 255, 136, 0.6),
+    0 0 16px rgba(0, 255, 136, 0.25);
+  animation: barGlow 2.4s ease-in-out infinite;
 }
 
-@keyframes glow {
-    0%, 100% { box-shadow: 0 0 10px #4299e1, 0 0 20px rgba(66, 153, 225, 0.5); }
-    50% { box-shadow: 0 0 15px #4299e1, 0 0 30px rgba(66, 153, 225, 0.7); }
-}
-
-.progressBar::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.2) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
+@keyframes barGlow {
+  0%, 100% { box-shadow: 0 0 6px rgba(0, 255, 136, 0.5); }
+  50%       { box-shadow: 0 0 14px rgba(0, 255, 136, 0.85); }
 }
 
 .percentageText {
-    font-size: 1rem;
-    min-width: 45px;
-    color: #63b3ed;
-    text-shadow: 0 0 10px rgba(99, 179, 237, 0.5);
+  font-size: clamp(0.65rem, 2cqw, 0.85rem);
+  min-width: 38px;
+  text-align: right;
+  color: #00ff88;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
 }
 
+/* ─── Reveal cover ────────────────────────────────────────────────────────── */
 .hollowCover {
-    position: absolute;
-    width: calc(100% );
-    height: calc(100%);
-    background: rgba(87, 86, 86, 1);
-    transform: translateZ(26px);
-    transition: all 0.3s ease-out;
-    border-radius: 0px;
-    z-index: 15;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow: 
-        0 0 15px rgba(255, 255, 255, 0.4),
-        0 0 30px rgba(255, 255, 255, 0.2),
-        inset 0 0 20px rgba(255, 255, 255, 0.3);
+  position: absolute;
+  inset: 0;
+  /* translateZ is applied inline (half + 1px) so it sits just in front */
+  background: #1c2030;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  z-index: 15;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.08),
+    inset 0 0 20px rgba(255, 255, 255, 0.04);
 }
 
+/* Slide right + fade when revealed */
 .hollowCover.slideOut {
-    transform: translateZ(26px) translateX(110%);
-    opacity: 0;
-    visibility: hidden;
+  transform: translateX(110%) !important; /* !important overrides inline translateZ shorthand */
+  opacity: 0;
 }

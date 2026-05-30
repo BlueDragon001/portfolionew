@@ -1,0 +1,270 @@
+/* ─── Container ───────────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 0;
+  box-sizing: border-box;
+}
+
+/* ─── Section headers ─────────────────────────────────────────────────────── */
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0 3rem;
+}
+
+.sectionTag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(0, 255, 136, 0.5);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 700;
+  color: #00ff88;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.25);
+}
+
+/* ─── Skills section ──────────────────────────────────────────────────────── */
+.skillsSection {
+  padding-bottom: 2.5rem;
+}
+
+.skillsGrid {
+  display: grid;
+ grid-template-columns: repeat(4, 1fr); /* 3 columns */
+  gap: clamp(2rem, 3.5vw, 3rem);
+  padding: 0 3rem;
+  place-items: center;
+}
+
+/* ─── Divider ─────────────────────────────────────────────────────────────── */
+.divider {
+  width: calc(100% - 6rem);
+  margin: 0 3rem 3rem;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 255, 136, 0.3) 20%,
+    rgba(0, 255, 136, 0.3) 80%,
+    transparent
+  );
+}
+
+/* ─── Projects section ────────────────────────────────────────────────────── */
+.projectsSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 0 3rem;
+  place-items: center;
+}
+
+/* ─── Lightbox overlay ────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Lightbox panel — horizontal layout ─────────────────────────────────── */
+.lightbox {
+  position: relative;
+  width: min(860px, 100%);
+  max-height: 75vh;
+  background: #0a0a0a;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  overflow: hidden;
+  animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.93); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ─── Lightbox left column ────────────────────────────────────────────────── */
+.lbLeft {
+  background: rgba(0, 255, 136, 0.03);
+  border-right: 1px solid rgba(0, 255, 136, 0.1);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.lbCubeWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 38px;
+}
+
+.lbTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00ff88;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Lightbox right column ───────────────────────────────────────────────── */
+.lbRight {
+  padding: 2rem 2rem 2rem 1.75rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lbDesc {
+  margin: 0;
+  color: #888;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* ─── Screenshots strip ───────────────────────────────────────────────────── */
+.lbScreenshots {
+  display: flex;
+  gap: 8px;
+}
+
+.lbScreenshot {
+  flex: 1;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ─── Tech badges & view link ─────────────────────────────────────────────── */
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.techBadge {
+  background: rgba(0, 255, 136, 0.08);
+  color: #00ff88;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.viewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #00ff88;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+  transition: border-color 0.2s ease, gap 0.2s ease;
+  padding-bottom: 2px;
+}
+
+.viewLink:hover {
+  border-color: #00ff88;
+  gap: 10px;
+}
+
+/* ─── Close button ────────────────────────────────────────────────────────── */
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background 0.2s;
+  z-index: 10;
+}
+
+.closeBtn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .lightbox {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    max-height: 85vh;
+  }
+
+  .lbLeft {
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .projectsGrid,
+  .sectionHeader,
+  .divider {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .skillsGrid {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .divider {
+    width: calc(100% - 3rem);
+    margin: 0 1.5rem 2.5rem;
+  }
+}

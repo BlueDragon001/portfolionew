@@ -1,0 +1,8 @@
+{
+    "images": {
+        "HERO_IMG": "/bin/Assets/image.png",
+        "LAYER1_IMG": "/bin/Assets/layer1.png",
+        "LAYER2_IMG": "/bin/Assets/layer2.png",
+        "ELLIPSE_IMG": "/bin/Assets/ellipse.png"
+    }
+}

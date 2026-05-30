@@ -1,14 +1,81 @@
-// import Hero from './Hero/Hero';
- import Skill from './Skill/Skill';
-//import Cube from './AboutMe/Cube';
+"use client"
+import Hero from './Hero/Hero';
+import BackgroundSHDR from './Background/BackgroundSHDR';
+import NavBar from './components/Folder/Navbar/Navbar';
+import RevealOnScroll from './customHooks/RevealOnScroll';
+
+import { lazy, useEffect } from 'react';
+
+const AboutMe = lazy(() => import('./AboutMe/AboutMe'));
+const Contact = lazy(() => import('./ContactMe/Contactme'));
+const SkillProject = lazy(() => import('./SkillProject/SkillProject'));
 
 export default function Home() {
+  useEffect(() => {
+    const scrollContainer = document.querySelector<HTMLElement>('main');
+
+    if (!scrollContainer) return;
+
+    const sectionElements = Array.from(scrollContainer.querySelectorAll<HTMLElement>('section[id]'));
+
+    const observer = new IntersectionObserver(
+      (entries: IntersectionObserverEntry[]) => {
+        let activeSection: Element | null = null;
+        let maxRatio = 0;
+
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio > maxRatio) {
+            maxRatio = entry.intersectionRatio;
+            activeSection = entry.target;
+          }
+        });
+
+        if (activeSection) {
+          const nextHash = `#${(activeSection as HTMLElement).id}`;
+
+          if (window.location.hash !== nextHash) {
+            window.history.replaceState(null, '', nextHash);
+          }
+        }
+      },
+      {
+        root: scrollContainer,
+        threshold: [0.25, 0.5, 0.75, 1],
+      }
+    );
+
+    sectionElements.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between">
-      <div className="z-10 w-full h-full items-center justify-between font-mono text-sm" >
-        {/* <Cube width={100} height={100} depth={50} rotateX={0} rotateY={0} rotateZ={0} /> */}
-        <Skill />
-      </div>
-    </main>
-  );
+  <main className="h-screen overflow-y overflow-x-hidden snap-y snap-mandatory scroll-smooth">
+    
+    <section className="h-screen w-full snap-start" id='home'>
+        <NavBar />
+        <Hero />
+    </section>
+
+    <section className="h-screen w-full snap-start" id='bio'>
+        <RevealOnScroll>
+         <AboutMe />
+        </RevealOnScroll>
+      
+    </section>
+    <section className="h-screen w-full snap-start" id ='skills'>
+      <RevealOnScroll>
+        <SkillProject />
+      </RevealOnScroll>
+    </section>
+
+    <section className="h-screen w-full snap-start" id='contact'>
+      <RevealOnScroll>
+        <Contact />
+      </RevealOnScroll>
+    </section>
+
+    <BackgroundSHDR />
+  </main>
+);
 }

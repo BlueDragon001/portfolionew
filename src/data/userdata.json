@@ -1,0 +1,80 @@
+{
+  "projects": [
+    {
+      "title": "Project Alpha",
+      "description": "A revolutionary web application",
+      "technologies": ["React", "TypeScript", "Three.js"],
+      "image": "/projects/project1.png",
+      "link": "https://github.com/yourusername/project-alpha"
+    },
+    {
+      "title": "Beta Engine",
+      "description": "Game development framework",
+      "technologies": ["C++", "OpenGL", "Python"],
+      "image": "/projects/project2.png",
+      "link": "https://github.com/yourusername/beta-engine"
+    },
+    {
+      "title": "Project Gamma",
+      "description": "AI-powered analytics dashboard",
+      "technologies": ["Node.js", "React", "MongoDB"],
+      "image": "/projects/project3.png",
+      "link": "https://github.com/yourusername/project-gamma"
+    },
+    {
+      "title": "Delta Suite",
+      "description": "Real-time collaboration platform",
+      "technologies": ["Next.js", "WebSocket", "PostgreSQL"],
+      "image": "/projects/project4.png",
+      "link": "https://github.com/yourusername/delta-suite"
+    }
+  ],
+  "skills": [
+    { "skill": "Unity", "percent": 93 },
+    { "skill": "Unreal Engine", "percent": 78 },
+    { "skill": "Blender", "percent": 82 },
+    { "skill": "After Effects", "percent": 79 },
+    { "skill": "Photoshop", "percent": 97 },
+    { "skill": "OpenGL", "percent": 83 },
+    { "skill": "C#", "percent": 94 },
+    { "skill": "C++", "percent": 88 },
+    { "skill": "GLSL/HLSL", "percent": 91 },
+    { "skill": "Rust", "percent": 77 },
+    { "skill": "TypeScript", "percent": 72 },
+    { "skill": "Python", "percent": 91 }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Alex Chen",
+      "role": "Product Manager",
+      "avatar": "👨‍💼",
+      "text": "Exceptional work on the 3D visualization components. The attention to detail is impressive.",
+      "rating": 5
+    },
+    {
+      "id": 2,
+      "name": "Jordan Smith",
+      "role": "Design Lead",
+      "avatar": "👩‍🎨",
+      "text": "Creative portfolio design with smooth animations. Truly stands out from the crowd.",
+      "rating": 5
+    },
+    {
+      "id": 3,
+      "name": "Morgan Davis",
+      "role": "Tech Architect",
+      "avatar": "👨‍💻",
+      "text": "Well-structured codebase with great performance. A pleasure to collaborate with.",
+      "rating": 5
+    },
+    {
+      "id": 4,
+      "name": "Casey Rivera",
+      "role": "UX Engineer",
+      "avatar": "👩‍💻",
+      "text": "Outstanding UI/UX implementation. The interactions feel natural and polished.",
+      "rating": 5
+    }
+  ]
+}

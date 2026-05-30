@@ -1,0 +1,40 @@
+{
+  "projects": [
+    {
+      "title": "Project Alpha",
+      "description": "A revolutionary web application",
+      "technologies": ["React", "TypeScript", "Three.js"],
+      "image": "/projects/project1.png",
+      "link": "https://github.com/yourusername/project-alpha"
+    },
+    {
+      "title": "Beta Engine",
+      "description": "Game development framework",
+      "technologies": ["C++", "OpenGL", "Python"],
+      "image": "/projects/project2.png",
+      "link": "https://github.com/yourusername/beta-engine"
+    },
+    {
+      "title": "Project Gamma",
+      "description": "AI-powered analytics dashboard",
+      "technologies": ["Node.js", "React", "MongoDB"],
+      "image": "/projects/project3.png",
+      "link": "https://github.com/yourusername/project-gamma"
+    },
+    {
+      "title": "Delta Suite",
+      "description": "Real-time collaboration platform",
+      "technologies": ["Next.js", "WebSocket", "PostgreSQL"],
+      "image": "/projects/project4.png",
+      "link": "https://github.com/yourusername/delta-suite"
+    }
+  ],
+  "skills": [
+    { "skill": "React", "percent": 90 },
+    { "skill": "TypeScript", "percent": 85 },
+    { "skill": "Three.js", "percent": 75 },
+    { "skill": "Node.js", "percent": 80 },
+    { "skill": "Python", "percent": 85 },
+    { "skill": "C++", "percent": 70 }
+  ]
+}

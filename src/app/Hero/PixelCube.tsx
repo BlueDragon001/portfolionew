@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo } from "react";
 import BinaryStream from "./BinaryStream";
 
 const faces = [
@@ -11,7 +11,7 @@ const faces = [
   "bg-red-600 shadow-[0_0_15px_rgba(255,80,50,0.9)]"
 ];
 
-export  function CubeSquare({ filled }: { filled: boolean }) {
+export const CubeSquare = memo(function CubeSquare({ filled }: { filled: boolean }) {
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
   //const [isHovered, setIsHovered] = useState(false);
 
@@ -32,12 +32,12 @@ export  function CubeSquare({ filled }: { filled: boolean }) {
   }, [filled]);
 
   if (!filled) {
-    return <div className="w-8 h-8 bg-transparent m-[0.1px]" />;
+    return <div className="w-1 h-1 sm:w-4 sm:h-4 bg-transparent m-[0.1px]" />;
   }
 
   return (
     <div
-      className="relative w-8 h-8  group"
+      className="relative w-1 h-1 sm:w-4 sm:h-4 group"
       style={{ perspective: "400px" }}
       // onMouseEnter={() => setIsHovered(true)}
       // onMouseLeave={() => setIsHovered(false)}
@@ -81,9 +81,9 @@ export  function CubeSquare({ filled }: { filled: boolean }) {
       </div>
     </div>
   );
-}
+});
 
-export function SkillCube({ 
+export const SkillCube = memo(function SkillCube({ 
     currentMatrix,
     nextMatrix,
     row,
@@ -128,11 +128,11 @@ export function SkillCube({
     const transparentFace = "bg-transparent";
 
     if (!currentState && !nextState && !isTransitioning) {
-        return <div className="w-8 h-8" />;
+        return <div className="w-1 h-1 sm:w-4 sm:h-4" />;
     }
 
     return (
-        <div className="relative w-8 h-8" style={{ perspective: "400px" }}>
+        <div className="relative w-1 h-1 sm:w-4 sm:h-4" style={{ perspective: "400px" }}>
             <div
                 className="absolute w-full h-full transition-all duration-700 ease-in-out [transform-style:preserve-3d]"
                 style={{
@@ -164,5 +164,5 @@ export function SkillCube({
             </div>
         </div>
     );
-}
+});
 
