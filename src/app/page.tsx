@@ -1,7 +1,7 @@
 "use client"
 import Hero from './Hero/Hero';
 import BackgroundSHDR from './Background/BackgroundSHDR';
-import NavBar from './components/Folder/Navbar/Navbar';
+import NavBar from './components/Folder/Navbar';
 import RevealOnScroll from './customHooks/RevealOnScroll';
 
 import { lazy, useEffect } from 'react';
@@ -50,7 +50,7 @@ export default function Home() {
   }, []);
 
   return (
-  <main className="h-screen overflow-y overflow-x-hidden snap-y snap-mandatory scroll-smooth">
+  <main className="h-screen overflow-y-scroll overflow-x-hidden snap-y snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
     
     <section className="h-screen w-full snap-start" id='home'>
         <NavBar />

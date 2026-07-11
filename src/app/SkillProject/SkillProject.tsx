@@ -10,7 +10,7 @@ interface Project {
   title: string;
   description: string;
   technologies: string[];
-  image: string;
+  image: string[];
   link: string;
 }
 
@@ -113,14 +113,14 @@ export default function SkillProject() {
               <p className={styles.lbDesc}>{selected.description}</p>
 
               <div className={styles.lbScreenshots}>
-                <Image
+                {/* <Image
                   src={selected.image}
                   alt={`${selected.title} screenshot`}
                   width={400}
                   height={300}
                   
                   className={styles.lbScreenshot}
-                />
+                /> */}
               </div>
 
               <div className={styles.techRow}>

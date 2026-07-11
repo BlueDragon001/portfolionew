@@ -91,7 +91,7 @@ export default function Hero() {
 
   return (
     <RotationProvider>
-      <section className="min-h-screen flex flex-col items-center justify-center bg-black/60 backdrop-blur-md text-gray-400">
+      <section className="min-h-screen flex flex-col items-center justify-center bg-black/10 backdrop-blur-md text-gray-400">
         <div className="flex mb-6">
           <GridLetter gridText={name} />
         </div>

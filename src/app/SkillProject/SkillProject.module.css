@@ -70,11 +70,14 @@
 }
 
 .projectsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  padding: 0 3rem;
-  place-items: center;
+ display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content; /* or 300px, 1fr, etc. */
+
+  gap: 5rem;
+
+  place-items: center; /* if items exceed the width */
+  padding: 5rem; /* space for scrollbar */
 }
 
 /* ─── Lightbox overlay ────────────────────────────────────────────────────── */

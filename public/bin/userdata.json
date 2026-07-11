@@ -1,11 +1,11 @@
 {
   "projects": [
     {
-      "title": "Project Alpha",
-      "description": "A revolutionary web application",
-      "technologies": ["React", "TypeScript", "Three.js"],
+      "title": "Action Buffer System",
+      "description": "A Soulslike combat framework for Unity built around a ring-buffer input queue, letting attacks and dodges chain together",
+      "technologies": ["Unity", "C#", "Bledner"],
       "image": "/projects/project1.png",
-      "link": "https://github.com/yourusername/project-alpha"
+      "link": "https://github.com/HBuildsio/ActionBufferSystem"
     },
     {
       "title": "Beta Engine",

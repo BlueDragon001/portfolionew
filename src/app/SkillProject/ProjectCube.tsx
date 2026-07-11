@@ -8,7 +8,7 @@ interface ProjectProps {
     title: string;
     description: string;
     technologies: string[];
-    image: string;
+    image: string[];
   };
   index: number;
   size?: number;
@@ -82,7 +82,7 @@ const ProjectCube: React.FC<ProjectProps> = ({ project, index, size = 320, onVie
         <div className={`${styles.face} ${styles.front}`} style={faces.front}>
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Image
-              src={project.image}
+              src={project.image[0]} // Use the first image for the front face  
               alt={project.title}
               fill
               style={{ objectFit: 'cover' }}
@@ -117,10 +117,45 @@ const ProjectCube: React.FC<ProjectProps> = ({ project, index, size = 320, onVie
         </div>
 
         {/* Side faces */}
-        <div className={`${styles.face} ${styles.right}`} style={faces.right} />
-        <div className={`${styles.face} ${styles.left}`}  style={faces.left} />
-        <div className={`${styles.face} ${styles.top}`}   style={faces.top} />
-        <div className={`${styles.face} ${styles.bottom}`} style={faces.bottom} />
+        <div className={`${styles.face} ${styles.right}`} style={faces.right} >
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <Image
+              src={project.image[1]||project.image[0]} // Use the second image for the right face
+              alt={project.title}
+              fill
+              style={{ objectFit: 'cover' }}
+              sizes={sizePx}
+              priority={false}
+            />
+            <div className={styles.imageOverlay}>
+              <span className={styles.imageTitle}>{project.title}</span>
+            </div>
+          </div>
+        </div>
+        <div className={`${styles.face} ${styles.left}`}  style={faces.left} >
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <Image
+              src={project.image[2]||project.image[0]} // Use the third image for the left face
+              alt={project.title}
+              fill
+              style={{ objectFit: 'cover' }}
+              sizes={sizePx}
+              priority={false}
+            />
+            <div className={styles.imageOverlay}>
+              <span className={styles.imageTitle}>{project.title}</span>
+            </div>
+          </div>
+        </div>
+        <div className={`${styles.face} ${styles.top}`}   style={faces.top} >
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            
+          </div>
+        </div>
+        <div className={`${styles.face} ${styles.bottom}`} style={faces.bottom} >
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+          </div>
+        </div>
       </div>
     </div>
   );

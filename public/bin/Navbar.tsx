@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from "react";
-import { FaSpotify, FaSoundcloud, FaInstagram, FaYoutube, FaFacebook, FaTiktok } from "react-icons/fa";
+import {FaInstagram, FaFacebook, FaTiktok, FaGithub, FaLinkedin } from "react-icons/fa";
+import userdata from '@/data/userdata.json';
 
 const Navbar: React.FC = () => {
   const NAV_LINKS = [
@@ -10,13 +11,14 @@ const Navbar: React.FC = () => {
     { name: "CONTACT", url: "#contact" },
     
   ];
+
+  const socialLinks = userdata.socialLinks || [];
   const SOCIAL_ICONS = [
-    { icon: <FaSpotify />, url: "#" },
-    { icon: <FaSoundcloud />, url: "#" },
-    { icon: <FaInstagram />, url: "#" },
-    { icon: <FaYoutube />, url: "#" },
-    { icon: <FaFacebook />, url: "#" },
-    { icon: <FaTiktok />, url: "#" },
+    { icon: <FaGithub />, url: socialLinks.find(link => link.platform === "GitHub")?.url || "#" },
+    { icon: <FaLinkedin />, url: socialLinks.find(link => link.platform === "LinkedIn")?.url || "#" },
+    { icon: <FaInstagram />, url: socialLinks.find(link => link.platform === "Instagram")?.url || "#" },
+    { icon: <FaFacebook />, url: socialLinks.find(link => link.platform === "Facebook")?.url || "#" },
+    { icon: <FaTiktok />, url: socialLinks.find(link => link.platform === "TikTok")?.url || "#" },
   ];
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -34,16 +36,13 @@ const Navbar: React.FC = () => {
                 key={link.name}
                 href={link.url}
                 
-                className={`text-lg transition-colors duration-200 nav-wrapper text-white hover:text-red-600`}
+                className={`text-2xl md:text-3xl transition-colors duration-200 nav-wrapper text-white hover:text-red-600`}
               >
                 {link.name}
               </a>
             ))}
           </div>
         </div>
-
-        {/* Center - Brand */}
-        <h1 style={{fontFamily: 'Kola', fontSize:'2rem', cursor:'default'}} className="text-red-600 hover:text-white transition-colors duration-200">HIMANSHU</h1>
 
         {/* Right side - Desktop only (lg and up) */}
         <div className="hidden lg:absolute lg:right-6 lg:flex items-center space-x-4 text-xl">
@@ -77,7 +76,7 @@ const Navbar: React.FC = () => {
               <a
                 key={link.name}
                 href={link.url}
-                className={`transition-colors duration-200 ${
+                className={`text-2xl md:text-3xl transition-colors duration-200 ${
                   selectedNav === link.name
                     ? 'text-red-600'
                     : 'hover:text-white text-white'
