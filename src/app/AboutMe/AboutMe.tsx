@@ -3,6 +3,7 @@
 import styles from "./AboutMe.module.css";
 import { motion, type Variants, type Easing } from "framer-motion";
 import assets from '@/data/assets.json';
+import userdata from '@/data/userdata';
 import { useEffect, useRef, useState } from "react";
 
 const EASE: Easing = "easeOut";
@@ -47,13 +48,8 @@ const scaleIn: Variants = {
   }),
 };
 
-const ABOUT_PARAGRAPHS = ["user@himu:~$ initialize_about_me_module --mode=verbose",
-  "> Hi, I'm Himanshu Yadav, a game developer based in Nepal.",
-  "> I spend a lot of time making things I probably don't need to make.",
-  "> Most of my work lives in Unity, C++, and C#, usually somewhere between gameplay systems, shaders, tools, and visual experiments. I like figuring things out slowly breaking systems apart, rebuilding them, seeing what happens when ideas get pushed a little further than they need to be.",
-  "> Outside of development, I read philosophy, astrophysics, and fiction. That curiosity leaks into everything I build. Even on technical work, I'm usually thinking about atmosphere, emotion, or why something feels interesting.",
-  "> I like making games, but I think I just like exploring ideas through them.",
-  "user@himu:~$ █"]
+const ABOUT_PARAGRAPHS = userdata.aboutMe;
+const resumeLink = userdata.resume;
 
 const CHAR_SPEED_MS = 2;
 const PAUSE_BETWEEN_MS = 100;
@@ -327,8 +323,14 @@ export default function AboutMe() {
               style={{
                 fontFamily: "'Inter', sans-serif",
               }}
+              onClick={() => {
+                const link = document.createElement("a");
+                link.href = resumeLink;
+                link.download = "HimanshuYadav_Resume.pdf";
+                link.click();
+              }}
             >
-              View My Work
+              Résumé
             </button>
 
             <button
@@ -346,6 +348,12 @@ export default function AboutMe() {
               ].join(" ")}
               style={{
                 fontFamily: "'Inter', sans-serif",
+              }}
+              onClick={() => {
+                const contactSection = document.getElementById("contact");
+                if (contactSection) {
+                  contactSection.scrollIntoView({ behavior: "smooth" });
+                }
               }}
             >
               Contact Me

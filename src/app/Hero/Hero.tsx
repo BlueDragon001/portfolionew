@@ -4,11 +4,12 @@ import React, { useState, useEffect } from "react";
 import { textToMatrix, normalizeMatrices, pixelfont } from "./PixelFont";
 import { CubeSquare, SkillCube } from "./PixelCube";
 import { RotationProvider } from "./CubeRotationContext";
+import userdata from "@/data/userdata";
 
-const name = pixelfont("HIMANSHU");
+const name = pixelfont(userdata.name);
 
 // Preprocess matrices to ensure consistent dimensions
-const SKILLS_RAW_MATRIX = ["WEB DEVELOPER", "GAME DEVELOPER", "PROGRAMMER"].map(textToMatrix);
+const SKILLS_RAW_MATRIX = userdata.titles.map(textToMatrix);
 const SKILLS_PADDED_MATRIX = normalizeMatrices(SKILLS_RAW_MATRIX);
 
 // Calculate max dimensions once

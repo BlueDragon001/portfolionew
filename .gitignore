@@ -21,7 +21,8 @@
 
 # production
 /build
-
+/out
+.firebase.json
 # misc
 .DS_Store
 *.pem

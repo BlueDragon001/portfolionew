@@ -2,35 +2,47 @@
 
 import { motion } from 'framer-motion';
 import styles from './ContactMe.module.css';
+import { FaInstagram, FaFacebook, FaTiktok, FaGithub, FaLinkedin } from "react-icons/fa";
+import userdata from '@/data/userdata';
 
+const links = userdata.socialLinks;
 const socialLinks = [
 	{
 		id: 1,
-		icon: '🐙',
+		icon: <FaGithub />,
 		label: 'GitHub',
-		href: 'https://github.com',
+		href: links.find(link => link.platform === 'GitHub'),
 		delay: 0,
 	},
 	{
 		id: 2,
-		icon: '💼',
+		icon: <FaLinkedin />,
 		label: 'LinkedIn',
-		href: 'https://linkedin.com',
+		href: links.find(link => link.platform === 'LinkedIn'),
 		delay: 0.1,
 	},
+	
 	{
 		id: 3,
-		icon: '𝕏',
-		label: 'Twitter',
-		href: 'https://twitter.com',
-		delay: 0.2,
+		icon: <FaInstagram />,
+		label: 'Instagram',
+		href: links.find(link => link.platform === 'Instagram'),
+		delay: 0.3,
 	},
+
 	{
 		id: 4,
-		icon: '✉️',
-		label: 'Email',
-		href: 'mailto:hello@example.com',
-		delay: 0.3,
+		icon: <FaTiktok />,
+		label: 'TikTok',
+		href: links.find(link => link.platform === 'TikTok'),
+		delay: 0.4,
+	},
+	{
+		id: 5,
+		icon: <FaFacebook />,
+		label: 'Facebook',
+		href: links.find(link => link.platform === 'Facebook'),
+		delay: 0.5,
 	},
 ];
 
@@ -40,7 +52,7 @@ export default function SocialButtons() {
 			{socialLinks.map((link) => (
 				<motion.a
 					key={link.id}
-					href={link.href}
+					
 					target="_blank"
 					rel="noopener noreferrer"
 					className={styles.socialButton}

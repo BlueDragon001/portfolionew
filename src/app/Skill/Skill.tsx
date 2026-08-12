@@ -12,7 +12,7 @@ export default function SkillsSection() {
       <section className="py-16 bg-transparent">
         <div className="grid grid-cols-2 gap-4 items-center">
           {skills.map((s, idx) => (
-            <SkillCube key={idx} {...s} index={idx} />
+            <SkillCube key={idx} {...s} index={idx} width={180} />
           ))}
         </div>
       </section>

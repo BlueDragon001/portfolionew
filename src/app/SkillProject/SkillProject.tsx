@@ -1,16 +1,15 @@
 "use client";
 import React, { useState, useCallback, useEffect } from 'react';
-import Image from 'next/image';
 import styles from './SkillProject.module.css';
 import ProjectCube from './ProjectCube';
 import SkillCube from '../Skill/SkillCube';
-import userdata from '@/data/userdata.json';
+import userdata from '@/data/userdata';
 
 interface Project {
   title: string;
   description: string;
   technologies: string[];
-  image: string[];
+  media: string[];
   link: string;
 }
 
@@ -105,7 +104,6 @@ export default function SkillProject() {
               <div className={styles.lbCubeWrap}>
                 <ProjectCube project={selected} index={0} size={160} />
               </div>
-              <h3 className={styles.lbTitle}>{selected.title}</h3>
             </div>
 
             {/* right: details */}
@@ -114,7 +112,7 @@ export default function SkillProject() {
 
               <div className={styles.lbScreenshots}>
                 {/* <Image
-                  src={selected.image}
+                  src={selected.media[0]}
                   alt={`${selected.title} screenshot`}
                   width={400}
                   height={300}

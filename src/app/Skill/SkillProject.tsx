@@ -1,15 +1,15 @@
 "use client";
 import React from 'react';
 import styles from './SkillProject.module.css';
-import ProjectCube from './ProjectCube';
+import ProjectCube from '../SkillProject/ProjectCube';
 import SkillCube from '../Skill/SkillCube';
-import userdata from '@/data/userdata.json';
+import userdata from '@/data/userdata';
 
 interface Project {
   title: string;
   description: string;
   technologies: string[];
-  image: string;
+  media: string[];
   link: string;
 }
 

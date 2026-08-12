@@ -4,35 +4,35 @@
       "title": "Action Buffer System",
       "description": "A Soulslike-style input and combat framework designed to make chained attacks, dodges, and blocks feel responsive even when player input arrives slightly ahead of or behind the current animation window. The core is a generic RingBuffer<T> — a fixed-capacity circular queue that drops the oldest entry once full, buffering recent inputs without unbounded memory growth. This feeds into an InputHandler/ActionHandler pipeline built on Unity's new Input System (1.19.0), consumed by a CombatModule and CombatStateMachine driving states like Attacking, Jumping, Blocking, Dodging, Hitting, and Dying. The project also includes a lightweight AI stack (PerceptionModule, MemoryModule, AIMovementModule, BasicEnemy), testing the buffering system against both player- and AI-driven combat. Cinemachine 3.1.3 and Burst 1.8.28 round out the package manifest.",
       "technologies": ["Unity", "C#", "Bledner"],
-      "image": ["/projects/project1.png"],
+      "media": ["/bin/Assets/MediaAssets/combat.mp4"],
       "link": "https://github.com/HBuildsio/ActionBufferSystem"
     },
     {
       "title": "Astral Adventure",
       "description": "The largest project by asset footprint (190 textures, 129 materials, 62 prefabs, 52 scenes, 48 VFX graphs). The standout technical piece is a custom IK.cs implementing FABRIK (Forward And Backward Reaching Inverse Kinematics) from scratch — a configurable bone chain with target/pole transforms, adjustable solver iterations, a distance-based convergence threshold, and a snap-back-strength parameter for blending toward the rest pose. This procedural-animation approach handles foot placement, reaching, and aim adjustment without hand-keying animation for every target position. Unity's official Animation Rigging package (1.2.1) is used alongside the custom solver, with ProBuilder and Polybrush for in-engine level blockout and a sizable VFX Graph library for effects work.",
       "technologies": ["C#", "HLSL", "Shader Graph", "Unity"],
-      "image": ["/projects/project2.png"],
+      "media": ["/bin/Assets/MediaAssets/GP1.mp4", "/bin/Assets/MediaAssets/GP2.mp4", "/bin/Assets/MediaAssets/GP3.mp4"],
       "link": "https://github.com/HBuildsio/astral-adventure"
     },
     {
       "title": "Fracture System",
       "description": "A destructible-mesh system built on NVIDIA Blast for Voronoi-cell mesh fracturing. The core original component is ChunkGraphManager.cs, which treats each fractured chunk as a node in a runtime graph and, whenever a rigidbody's physical connections break, re-runs a graph search that flood-fills outward from static anchor nodes to determine which chunks remain structurally connected to something fixed in the world. Chunks unreachable from any anchor are unfrozen and allowed to fall under physics — a connectivity/reachability solver conceptually similar to structural-integrity systems in destruction engines like Teardown. The project also includes a custom post-processing stack (Bloom, FXAA, film grain, motion-vector shaders) and histogram/waveform/vectorscope compute shaders for monitoring.",
       "technologies": ["Unity", "C#", "HLSL", "C++"],
-      "image": ["/projects/project3.png"],
+      "media": ["/bin/Assets/MediaAssets/destruct.mp4"],
       "link": "https://github.com/HBuildsio/Fracture-System"
     },
     {
       "title": "Raymarching & Jump Flooding",
       "description": "A GPU-native volumetric rendering project. RayMarching.compute implements signed-distance-field raymarching with a Mandelbox fractal SDF estimator, rendering geometry with no traditional mesh — every pixel computed by marching a ray through a distance field. The same compute file also implements a JFA3D kernel, a 3D Jump Flooding Algorithm running across RWTexture3D volumes in 8×8×8 thread groups, propagating the nearest seed voxel outward in logarithmic passes to build a fast approximate distance field. Combining an analytic SDF raymarcher with an image-space Jump Flooding approach demonstrates two distinct techniques for solving volumetric/distance-field problems on the GPU.",
       "technologies": ["HLSL", "C#", "Unity"],
-      "image": ["/projects/project4.png"],
+      "media": ["/bin/Assets/MediaAssets/RM1.mp4", "/bin/Assets/MediaAssets/RM2.mp4"],
       "link": "https://github.com/HBuildsio/Raymarch"
     },
     {
       "title": "Infinite Terrain Generator",
       "description": "A from-scratch procedural terrain pipeline with no third-party terrain assets. Noise.cs generates layered Perlin noise heightmaps, MeshGenerator.cs converts heightmaps into mesh geometry, TextureGenerator.cs handles heightmap-based texturing, and MapGenerator.cs ties generation parameters together with a custom editor extension for in-editor tuning. EndlessTerrain.cs implements chunk-based infinite terrain streaming, loading and unloading terrain around the viewer based on distance — the same category of problem as open-world streaming systems in commercial engines",
       "technologies": ["C#", "Unity"],
-      "image": ["/projects/project5.png"],
+      "media": ["/bin/Assets/MediaAssets/infinite.mp4"],
       "link": "https://github.com/HBuildsio/Unity_Procedural_TerrainGenerator"
     }
   ],

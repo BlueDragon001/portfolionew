@@ -1,7 +1,7 @@
 'use client'
 import React, { useState, useEffect } from "react";
 import { FaInstagram, FaFacebook, FaTiktok, FaGithub, FaLinkedin } from "react-icons/fa";
-import userdata from '@/data/userdata.json';
+import userdata from '@/data/userdata';
 
 const Navbar: React.FC = () => {
   const NAV_LINKS = [

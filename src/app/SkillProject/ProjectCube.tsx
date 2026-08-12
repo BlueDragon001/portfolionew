@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, memo } from 'react';
-import Image from 'next/image';
+import Media from '@/app/components/Media';
 import styles from './ProjectCube.module.css';
 
 interface ProjectProps {
@@ -8,7 +8,7 @@ interface ProjectProps {
     title: string;
     description: string;
     technologies: string[];
-    image: string[];
+    media: string[];
   };
   index: number;
   size?: number;
@@ -81,17 +81,15 @@ const ProjectCube: React.FC<ProjectProps> = ({ project, index, size = 320, onVie
         {/* FRONT — image */}
         <div className={`${styles.face} ${styles.front}`} style={faces.front}>
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-            <Image
-              src={project.image[0]} // Use the first image for the front face  
+            <Media
+              src={project.media[0]} // Use the first media file for the front face
               alt={project.title}
               fill
               style={{ objectFit: 'cover' }}
               sizes={sizePx}
               priority={false}
             />
-            <div className={styles.imageOverlay}>
-              <span className={styles.imageTitle}>{project.title}</span>
-            </div>
+            
           </div>
         </div>
 
@@ -119,32 +117,28 @@ const ProjectCube: React.FC<ProjectProps> = ({ project, index, size = 320, onVie
         {/* Side faces */}
         <div className={`${styles.face} ${styles.right}`} style={faces.right} >
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-            <Image
-              src={project.image[1]||project.image[0]} // Use the second image for the right face
+            <Media
+              src={project.media[1] ?? project.media[0]} // Use the second media file for the right face; fall back to the first if null
               alt={project.title}
               fill
               style={{ objectFit: 'cover' }}
               sizes={sizePx}
               priority={false}
             />
-            <div className={styles.imageOverlay}>
-              <span className={styles.imageTitle}>{project.title}</span>
-            </div>
+           
           </div>
         </div>
         <div className={`${styles.face} ${styles.left}`}  style={faces.left} >
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-            <Image
-              src={project.image[2]||project.image[0]} // Use the third image for the left face
+            <Media
+              src={project.media[2]??project.media[0]} // Use the third media file for the left face
               alt={project.title}
               fill
               style={{ objectFit: 'cover' }}
               sizes={sizePx}
               priority={false}
             />
-            <div className={styles.imageOverlay}>
-              <span className={styles.imageTitle}>{project.title}</span>
-            </div>
+           
           </div>
         </div>
         <div className={`${styles.face} ${styles.top}`}   style={faces.top} >

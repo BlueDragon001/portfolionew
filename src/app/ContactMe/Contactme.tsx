@@ -6,9 +6,10 @@ import emailjs from '@emailjs/browser';
 import styles from './ContactMe.module.css';
 import TestimonialCard from './TestimonialCard';
 import SocialButtons from './SocialButtons';
-import userdata from '@/data/userdata.json';
+import userdata from '@/data/userdata';
 
 const mockTestimonials = userdata.testimonials;
+
 
 export default function ContactMe() {
 	const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -40,8 +41,8 @@ export default function ContactMe() {
 
 		try {
 			await emailjs.send(
-				'service_icawf6j', // Replace with your EmailJS service ID
-				'template_yx1dlrf', // Replace with your EmailJS template ID
+				'service_icawf6j',
+				'template_yx1dlrf', 
 				{
 					Name: formData.name,
 					Email: formData.email,
